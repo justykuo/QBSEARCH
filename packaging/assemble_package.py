@@ -120,14 +120,21 @@ def _copy_app_files(app_dir: Path) -> None:
 
 def _copy_installer_scripts(pkg_dir: Path) -> None:
     src_inst = ROOT / "packaging" / "installer"
-    for fname in ("Install.bat", "Uninstall.bat", "使用說明.txt"):
-        shutil.copy2(src_inst / fname, pkg_dir / fname)
+    for fname in ("Install.bat", "Uninstall.bat"):
+        txt = (src_inst / fname).read_text(encoding="ascii").replace("\r\n", "\n")
+        with open(pkg_dir / fname, "w", encoding="ascii", newline="\r\n") as f:
+            f.write(txt)
+
+    notes_txt = (src_inst / "使用說明.txt").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    with open(pkg_dir / "使用說明.txt", "w", encoding="utf-8-sig", newline="\r\n") as f:
+        f.write(notes_txt)
 
     dst_inst = pkg_dir / "installer"
     dst_inst.mkdir(parents=True, exist_ok=True)
     for fname in ("install.ps1", "uninstall.ps1"):
-        txt = (src_inst / fname).read_text(encoding="utf-8-sig")
-        (dst_inst / fname).write_text(txt, encoding="utf-8-sig")
+        txt = (src_inst / fname).read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+        with open(dst_inst / fname, "w", encoding="utf-8-sig", newline="\r\n") as f:
+            f.write(txt)
 
 
 def _create_zip(src_dir: Path, zip_path: Path) -> None:

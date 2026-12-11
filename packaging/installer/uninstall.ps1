@@ -71,12 +71,13 @@ if ($RemoveUserData) {
 if (Test-Path $InstallDir) {
     $CurrentScriptDir = (Resolve-Path $PSScriptRoot).Path.TrimEnd("\")
     $ResolvedInstallDir = (Resolve-Path $InstallDir).Path.TrimEnd("\")
-    if ($CurrentScriptDir.StartsWith($ResolvedInstallDir, [System.StringComparison]::OrdinalIgnoreCase) -and -not $Silent) {
+    Set-Location $env:TEMP
+    if ($CurrentScriptDir.StartsWith($ResolvedInstallDir, [System.StringComparison]::OrdinalIgnoreCase)) {
         Get-ChildItem -Path $ResolvedInstallDir -Force | Where-Object {
-            $_.Name -notin @("Uninstall.bat", "uninstall.ps1")
+            $_.Name -ne "Uninstall.bat"
         } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-        Start-Process -FilePath "cmd.exe" -ArgumentList "/c ping 127.0.0.1 -n 2 >nul & rmdir /s /q `"$ResolvedInstallDir`"" -WindowStyle Hidden
-        Write-Host "已排程清除安裝目錄：$ResolvedInstallDir"
+        Start-Process -FilePath "cmd.exe" -ArgumentList "/c ping 127.0.0.1 -n 3 >nul & rmdir /s /q `"$ResolvedInstallDir`"" -WindowStyle Hidden
+        Write-Host "已移除安裝目錄：$ResolvedInstallDir"
     } else {
         Remove-Item -Path $ResolvedInstallDir -Recurse -Force
         Write-Host "已移除安裝目錄：$ResolvedInstallDir"
