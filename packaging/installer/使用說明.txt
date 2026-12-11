@@ -1,0 +1,15 @@
+TorrentSearch 1.0.0 安裝說明
+==============================
+
+【安裝步驟】
+1. 請先將整個壓縮檔解壓縮至任意資料夾（請勿直接在壓縮檔預覽視窗內執行）。
+2. 雙擊「Install.bat」即可自動完成安裝（無需系統管理員權限）。
+
+【安裝後位置】
+- 程式本體：%LOCALAPPDATA%\Programs\TorrentSearch
+- 捷徑位置：Windows 開始功能表「TorrentSearch」及桌面捷徑
+- 插件與設定：%LOCALAPPDATA%\TorrentSearch
+
+【解除安裝】
+- 可從 Windows「設定 -> 應用程式 -> 已安裝的應用程式」解除安裝，
+  或點擊開始功能表「解除安裝 TorrentSearch」/ 執行 Uninstall.bat。
